@@ -3,17 +3,122 @@ title: "Daily Integral"
 date: 12/27/2026
 format: gfm
 ---
-## Medium
+
+# Medium
 
 $$
-\int_{0}^{\pi/2} \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \dots \frac{\pi}{2} \cos^{2}(x) \dots \right) \right) \right) dx
+I = \int_{0}^{\pi/2} \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \dots \frac{\pi}{2} \cos^{2}(x) \dots \right) \right) \right) dx
 
 \\
 
 \text{where the inner function is iterated 2026 times.}
 $$
 
-## Hard
+Let $f_n$ be a recursively defined function such that
+
+$$
+f_n (x) = \begin{cases}
+\frac{\pi}{2} \cos^2 x & n=1 \\
+\frac{\pi}{2} \cos^2 \left(f_{n-1}(x)\right) & n \in \mathbb{Z}_{>1}
+\end{cases}
+$$
+
+We want to test the cofunction claim that
+
+$$
+f_n \left(\frac{\pi}{2}-x\right) = \begin{cases}
+\frac{\pi}{2} \sin^2 x & n=1 \\
+\frac{\pi}{2} \sin^2 \left(f_{n-1}(x)\right) & n \in \mathbb{Z}_{>1}
+\end{cases}
+$$
+
+## Base Case
+Via the cofunction identity
+
+$$
+\begin{aligned}
+f_1 \left(\frac{\pi}{2}-x\right) &= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2}-x\right) \\
+&=\frac{\pi}{2} \sin^2 x
+\end{aligned}
+$$
+
+So the cofunction claim holds for $n=1$
+
+## Inductive step
+Assume that for some $k \in \mathbb{Z}_{>1}$
+
+$$
+f_k \left(\frac{\pi}{2}-x\right) = 
+\frac{\pi}{2} \sin^2 \left(f_{k-1}(x)\right)
+$$
+
+So
+
+$$
+\begin{aligned}
+f_{k+1} \left(\frac{\pi}{2}-x\right) &= \frac{\pi}{2} \cos^2 \left(f_k\left(\frac{\pi}{2}-x\right)\right) \\
+&= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2} \sin^2 \left(f_{k-1}(x)\right)\right)
+\end{aligned}
+$$
+
+Using the pythagorean identity
+
+$$
+\begin{aligned}
+f_{k+1} \left(\frac{\pi}{2}-x\right) &= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2} \sin^2 \left(f_{k-1}(x)\right)\right) \\
+&= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2} -\frac{\pi}{2} \cos^2 \left(f_{k-1}(x)\right)\right) \\
+&= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2} - f_k(x)\right) \\
+\end{aligned}
+$$
+
+Using the cofunction identity
+
+$$
+\begin{aligned}
+f_{k+1} \left(\frac{\pi}{2}-x\right) &= \frac{\pi}{2} \cos^2 \left(\frac{\pi}{2} - f_k(x)\right) \\
+&= \frac{\pi}{2} \sin^2 \left(f_k(x)\right) \\
+\end{aligned}
+$$
+
+This means that the inductive step holds
+
+## Solving the integral
+Since the base case and inductive steps hold, we know that
+
+$$
+f_n \left(\frac{\pi}{2}-x\right) = \begin{cases}
+\frac{\pi}{2} \sin^2 x & n=1 \\
+\frac{\pi}{2} \sin^2 \left(f_{n-1}(x)\right) & n \in \mathbb{Z}_{>1}
+\end{cases}
+$$
+
+Our original integral can be written as
+
+$$
+I = \int_0^{\pi/2} f_{2026} (x)dx
+$$
+
+Using king's rule
+
+$$
+\begin{aligned}
+I &= \frac{1}{2} \int_0^{\pi/2} \left[f_{2026} (x) + f_{2026} \left(\frac{\pi}{2}-x\right)\right]dx\\
+&= \frac{1}{2} \int_0^{\pi/2} \left[\frac{\pi}{2} \cos^2 \left(f_{2025}(x)\right) + \frac{\pi}{2} \sin^2 \left(f_{2025}(x)\right)\right]dx
+\end{aligned}
+$$
+
+Using the pythagorean identity
+
+$$
+\begin{aligned}
+I &= \frac{1}{2} \int_0^{\pi/2} \left[\frac{\pi}{2} \cos^2 \left(f_{2025}(x)\right) + \frac{\pi}{2} \sin^2 \left(f_{2025}(x)\right)\right]dx \\
+&=\frac{1}{2} \int_0^{\pi/2} \frac{\pi}{2} dx \\
+&= \frac{\pi}{4} \cdot \frac{\pi}{2} \\
+&= \frac{\pi^2}{8}
+\end{aligned}
+$$
+
+# Hard
 
 $$
 \begin{aligned}
@@ -22,7 +127,7 @@ S &= \sum_{k=1}^\infty\left(\frac{\pi}{k}-2I_k\right)
 \end{aligned}
 $$
 
-# Rewriting $I_k$
+## Rewriting $I_k$
 We begin by observing the term inside the arccotangent
 
 $$
@@ -59,7 +164,7 @@ I_k &= \int_{-\infty}^\infty \cot^{-1}\left(e^{-x} + ke^x+k^2e^x \right)dx\\
 \end{aligned}
 $$
 
-# Summation of $I_k$
+## Summation of $I_k$
 Consider the partial sum
 
 $$
@@ -108,7 +213,8 @@ f(0)&= \tan^{-1} 0\\
 &= \frac{\pi}{2} \ln(n+1)
 \end{aligned}
 $$
-# Evaluating $S$
+
+## Evaluating $S$
 
 $$
 \begin{aligned}
