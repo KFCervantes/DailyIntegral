@@ -3,7 +3,22 @@ title: "Daily Integral"
 date: 12/27/2026
 format: gfm
 ---
+
+# Beginner
+
+$$
+\begin{aligned}
+I&=\int_{0}^{180} \sin(x^{\circ}) dx \\
+&=\int_{0}^{180} \sin\left(x \cdot \frac{\pi}{180}\right) dx \\
+&=\left[-\frac{180}{\pi} \cos\left(x \cdot \frac{\pi}{180}\right)\right]_0^{180} \\
+&=-\frac{180}{\pi} (\cos \pi - \cos 0) \\
+&=-\frac{180}{\pi} (-1-1) \\
+&=\frac{360}{\pi}
+\end{aligned}
+$$
+
 # Easy
+
 $$
 \begin{aligned}
 I&=\int_{1}^{e} \frac{x^{-1} - x^{2026}}{1 + x + x^{2} + \dots + x^{2026}} dx \\
@@ -13,7 +28,7 @@ I&=\int_{1}^{e} \frac{x^{-1} - x^{2026}}{1 + x + x^{2} + \dots + x^{2026}} dx \\
 &=\int_{1}^{e} \left(\frac{1}{x}-1\right)dx\\
 &=\left[\ln x - x\right]_1^e\\
 &=\ln \frac{e}{1} - (e-1) \\
-&=1-e+1
+&=1-e+1 \\
 &=2-e
 \end{aligned}
 $$
@@ -22,11 +37,9 @@ $$
 
 $$
 I = \int_{0}^{\pi/2} \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \frac{\pi}{2} \cos^{2}\left( \dots \frac{\pi}{2} \cos^{2}(x) \dots \right) \right) \right) dx
-
-\\
-
-\text{where the inner function is iterated 2026 times.}
 $$
+
+where the inner function is iterated 2026 times.
 
 Let $f_n$ be a recursively defined function such that
 
