@@ -1,0 +1,143 @@
+---
+title: "Hard Daily Differential"
+date: 12/28/2026
+format: gfm
+---
+
+Consider the autonomous planar system:
+
+$$
+\begin{aligned}
+\dot{x} &= y - x^3 \\
+\dot{y} &= -x - y^3
+\end{aligned}
+$$
+
+with initial conditions $x(0)=1, y(0)=0$. Find the value of the following limit:
+
+$$
+L = \lim_{t \to +\infty} t\left(x^2 + y^2\right)
+$$
+
+# Setting up polar conversion
+Using the standard polar conversions
+
+$$
+\begin{aligned}
+\hat r &= \frac{x\dot x + y \dot y}{r} \\
+&= \frac{x\left( y - x^3\right) + y \left(-x - y^3\right)}{r} \\
+&= -\frac{x^4+y^4}{r} \\
+&= -r^3 \left(\cos^4 \theta + \sin^4 \theta \right) \\
+&= -r^3 \frac{3+\cos(4\theta)}{4} \\ \\
+\dot \theta &= \frac{x\dot y - y \dot x}{r^2} \\
+&= \frac{x\left(-x - y^3\right) - y \left( y - x^3\right)}{r^2} \\
+&= \frac{-x^2-xy^3-y^2+x^3y}{r^2} \\
+&= -1 +xy \left(\cos^2 \theta - \sin^2 \theta\right)\\
+&= -1 +xy \cos(2\theta) \\
+&= -1 +\frac{r^2}{2}\sin(2\theta) \cos(2\theta) \\
+&= \frac{-4 + r^2\sin(4\theta) }{4}
+\end{aligned}
+$$
+
+# Simplifying polar system
+Let $p = r^2$
+
+This means
+
+$$
+\begin{aligned}
+\dot p &= 2r \dot r \\
+&=-2r^4 \frac{3+\cos(4\theta)}{4} \\ \\
+&=-p^2\frac{3+\cos(4\theta)}{2}  \\ \\
+\dot \theta &= \frac{-4 + p\sin(4\theta) }{4}
+\end{aligned}
+$$
+
+# Finding stationary points
+If the system reaches a stationary point, then the system eventually displays a constant behavior. To find this, we can set the partial deritives to 0.
+
+$$
+0 =-p^2\frac{3+\cos(4\theta)}{2}
+$$
+
+Since $1 \leq \frac{3+\cos(4\theta)}{2} \leq 2$, the system can only be stationary when $p=0$ (i.e. the origin). 
+
+## Initial point
+The initial point $x(0)=1, y(0)=0$ has form 
+
+$$
+r(0)=1, \theta(0)=0
+$$
+
+which corresponds with
+
+$$
+p(0)=1, \theta(0)=0
+$$
+
+# Behavior of squared reciprocal distance
+Let $q = \frac{1}{p}$.
+
+$$
+\begin{aligned}
+\dot q &= \frac{d}{dt} \frac{1}{p} \\
+&=-\frac{1}{p^2} \dot p \\
+&= -\frac{1}{p^2} \left(-p^2\frac{3+\cos(4\theta)}{2}\right) \\
+&= \frac{3+\cos(4\theta)}{2} \\
+&> 0
+\end{aligned}
+$$
+
+Since the reciprocal of $p$ is strictly increasing, $p$ must be positive and approaching $0$. Since $p$ approaches 0
+
+$$
+\begin{aligned}
+\dot \theta &= \frac{-4 + p\sin(4\theta) }{4} \\
+&\to-1 \\
+d\theta &\to -dt \\
+\theta &\to C-t
+\end{aligned}
+$$
+
+Since we begin with initial angle $\theta(0) = 0$
+
+$$
+\begin{aligned}
+0&\to C-0\\
+\theta &\to -t
+\end{aligned}
+$$
+
+Plugging this back into the reciprocal
+
+$$
+\begin{aligned}
+\dot q &= \frac{3+\cos(4\theta)}{2} \\
+&\to \frac{3+\cos(4(-t))}{2} \\
+&=\frac{3+\cos(4t)}{2} \\
+dq &\to \frac{3+\cos(4t)}{2}dt \\
+q &\to \frac{3t+\frac{1}{4}\sin(4t)+C'}{2}
+\end{aligned}
+$$
+
+Since we start with reciprocal $q(0)=1/p(0)=1$
+
+$$
+\begin{aligned}
+1 &\to \frac{0+C'}{2} \\
+C'&\to 2\\
+q &\to \frac{3t+\frac{1}{4}\sin(4t)+2}{2} \\
+p &\to \frac{2}{3t+\frac{1}{4}\sin(4t)+2} \\
+&\to \frac{2}{3t}
+\end{aligned}
+$$
+
+# Original Limit
+$$
+\begin{aligned}
+L &= \lim_{t \to +\infty} t\left(x^2 + y^2\right) \\
+&= \lim_{t \to +\infty} tp \\
+&= \lim_{t \to +\infty} t\frac{2}{3t} \\
+&= \frac{2}{3}
+\end{aligned}
+$$
